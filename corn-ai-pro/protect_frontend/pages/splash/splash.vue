@@ -1,6 +1,6 @@
 <template>
   <view class="splash-container">
-    <video
+    <video v-if="videoSrc"
       id="splashVideo"
       class="splash-video"
       :src="videoSrc"
@@ -41,7 +41,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
-const videoSrc = '/static/video/corns.mp4'
+const videoSrc = ''
 const countDown = ref(5)
 const progress = ref(0)
 let timer = null
@@ -64,6 +64,7 @@ const onVideoError = () => {
 }
 
 onMounted(() => {
+  if (!videoSrc) return goHome()
   videoContext = uni.createVideoContext('splashVideo')
   videoContext.play()
   timer = setInterval(() => {

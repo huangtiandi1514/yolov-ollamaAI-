@@ -1,6 +1,6 @@
 {
     "name" : "智穗慧眼——玉米病害AI智能诊断与智慧农业平台",
-    "appid" : "__UNI__B5FF3C9",
+    "appid" : "",
     "description" : "AI 玉米病害检测与防治助手",
     "versionName" : "7.0.0",
     "versionCode" : "110",
@@ -57,7 +57,7 @@
                 "ad" : {},
                 "maps" : {
                     "amap" : {
-                        "name" : "amap_X9E9AucBPK",
+                        "name" : "",
                         "appkey_ios" : "",
                         "appkey_android" : ""
                     }
@@ -77,13 +77,13 @@
             "icons" : {
                 "android" : {
                     "xhdpi" : "",
-                    "hdpi" : "F:/photograph/djsy.png"
+                    "hdpi" : ""
                 }
             },
             "splashscreen" : {
                 "androidStyle" : "default",
                 "android" : {
-                    "hdpi" : "F:/photograph/ignartonosbg-corn-8028831_1920.png",
+                    "hdpi" : "",
                     "xhdpi" : ""
                 },
                 "useOriginalMsgbox" : false,

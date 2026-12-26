@@ -1,5 +1,6 @@
 <template>
   <view
+    v-if="appStore.bgm"
     class="music-float"
     :class="{ playing: appStore.musicPlaying }"
     @click="toggleMusic"

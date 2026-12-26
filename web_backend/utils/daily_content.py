@@ -13,6 +13,7 @@ import io
 import json
 import os
 import random
+import secrets
 import string
 import threading
 import time
@@ -23,7 +24,7 @@ from models import Comment, Like, Post, User
 
 AVATAR_DIR_URL = '/static/seed/avatars-scenery'
 AVATAR_COUNT = 24
-DEMO_PASSWORD = '123456'
+
 
 REGION_WORDS = ['北大荒', '黄淮海', '河套', '松嫩平原', '江汉平原', '关中', '皖北', '豫东',
                 '鲁西北', '三江平原', '洞庭湖畔', '川西平原', '冀中', '辽河', '淮北', '胶东',
@@ -200,7 +201,7 @@ def create_demo_user():
         role='user',
         status='active',
     )
-    user.set_password(DEMO_PASSWORD)
+    user.set_password(secrets.token_urlsafe(32))
     db.session.add(user)
     db.session.flush()
     return user
@@ -362,6 +363,8 @@ def generate_now(count=None):
 
 def status():
     from config import Config
+    if not Config.DAILY_CONTENT_ENABLED:
+        return {'enabled': False, 'target': 0, 'createdToday': 0, 'range': [0, 0]}
     state = _load_state()
     today = datetime.now().strftime('%Y-%m-%d')
     recent = Post.query.order_by(Post.created_at.desc()).limit(1).first()

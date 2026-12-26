@@ -25,14 +25,6 @@
         {{ submitting ? '登录中...' : '登 录' }}
       </button>
 
-      <view class="quick-login">
-        <view class="quick-tip">快速填充演示账号：</view>
-        <view class="quick-btns">
-          <view class="quick-btn" @click="fillAccount('huangtiandi', '123456')">普通用户</view>
-          <view class="quick-btn" @click="fillAccount('admin', 'admin123456')">管理员</view>
-        </view>
-      </view>
-
       <view class="go-register">
         还没有账号？
         <text class="link" @click="goRegister">立即注册</text>
@@ -55,10 +47,6 @@ export default {
     }
   },
   methods: {
-    fillAccount(username, password) {
-      this.form.username = username
-      this.form.password = password
-    },
     async doLogin() {
       if (!this.form.username.trim() || !this.form.password) {
         uni.showToast({ title: '请输入用户名和密码', icon: 'none' })
@@ -162,31 +150,6 @@ export default {
     .login-btn {
       width: 100%;
       margin-top: 12rpx;
-    }
-
-    .quick-login {
-      margin-top: 32rpx;
-
-      .quick-tip {
-        font-size: 24rpx;
-        color: #9aa5a0;
-        margin-bottom: 14rpx;
-      }
-
-      .quick-btns {
-        display: flex;
-
-        .quick-btn {
-          margin-right: 20rpx;
-          padding: 12rpx 32rpx;
-          border: 2rpx solid #16a34a;
-          color: #16a34a;
-          border-radius: 999rpx;
-          font-size: 26rpx;
-          font-weight: 600;
-          background: #f0fdf4;
-        }
-      }
     }
 
     .go-register {

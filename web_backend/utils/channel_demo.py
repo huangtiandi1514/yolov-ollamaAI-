@@ -15,7 +15,7 @@ from datetime import datetime, timedelta
 from extensions import db
 from models import Friendship, Message, User
 
-ANCHOR_USERNAMES = ['huangtiandi', 'admin']
+ANCHOR_USERNAMES = []
 DEMO_EMAIL_SUFFIX = '@demo.local'
 FRIEND_TARGET = 12          # 给主演示账号准备的好友数量
 CHAT_SEED_COUNT = 5         # 其中几个带历史消息
@@ -154,7 +154,7 @@ def ensure_demo_friends():
         current = {r.other_id(anchor.id) for r in Friendship.query.filter_by(status='accepted').filter(
             db.or_(Friendship.user_id == anchor.id, Friendship.friend_id == anchor.id)).all()}
         picks = [u for u in demo if u.id not in current]
-        target = FRIEND_TARGET if anchor.username == 'huangtiandi' else 4
+        target = FRIEND_TARGET if ANCHOR_USERNAMES and anchor.username == ANCHOR_USERNAMES[0] else 4
         picks = picks[:max(0, target - len(current))]
 
         for i, friend in enumerate(picks):
@@ -165,7 +165,7 @@ def ensure_demo_friends():
                 added_messages += _seed_conversation(anchor, friend)
 
         # 再留几个待处理申请，方便演示「新的朋友」
-        if anchor.username == 'huangtiandi':
+        if ANCHOR_USERNAMES and anchor.username == ANCHOR_USERNAMES[0]:
             pending_needed = PENDING_REQUESTS
             for friend in demo:
                 if pending_needed <= 0:

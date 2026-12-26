@@ -4,10 +4,11 @@ import { appStore } from '@/stores/app.js'
 export default {
   onLaunch() {
     console.log('玉米病害智能诊断系统启动')
-    // 初始化背景音乐（失败不阻塞）
+    const musicUrl = ''
+    if (!musicUrl) return
     try {
       const bgm = uni.createInnerAudioContext()
-      bgm.src = '/static/music/butterfly.mp3'
+      bgm.src = musicUrl
       bgm.loop = true
       bgm.volume = 0.4
       bgm.onError((err) => {

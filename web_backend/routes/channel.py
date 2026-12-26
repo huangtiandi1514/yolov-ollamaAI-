@@ -1,4 +1,5 @@
 import random
+from config import Config
 
 from sqlalchemy import and_, or_
 
@@ -19,7 +20,7 @@ def public_user(user):
         'nickname': user.nickname or user.username,
         'avatar': user.avatar,
         'bio': user.bio,
-        'is_demo': bool(user.email and user.email.endswith('@demo.local')),
+        'is_demo': bool(Config.DAILY_CONTENT_ENABLED and user.email and user.email.endswith('@demo.local')),
     }
 
 
@@ -180,7 +181,7 @@ def send_message(user, friend_id):
     try:
         from utils import channel_demo
         friend = db.session.get(User, friend_id)
-        if channel_demo._is_demo(friend):
+        if Config.DAILY_CONTENT_ENABLED and channel_demo._is_demo(friend):
             channel_demo.reply_once(user.id, friend_id, delay=random.uniform(1.5, 3.5))
     except Exception:
         pass

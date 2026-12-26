@@ -83,9 +83,9 @@
         </view>
       </view>
 
-      <!-- 推荐练习农友 -->
+      <!-- 推荐农友 -->
       <view v-if="suggestions.length" class="suggest-card">
-        <text class="section-title">推荐练习农友 · {{ suggestions.length }}</text>
+        <text class="section-title">推荐农友 · {{ suggestions.length }}</text>
         <text class="suggest-sub">一键添加后即可聊天，适合熟悉频道功能</text>
         <view v-for="item in suggestions" :key="item.id" class="user-row">
           <image class="avatar-img" :src="avatarOf(item)" mode="aspectFill" @error="onAvatarError" />

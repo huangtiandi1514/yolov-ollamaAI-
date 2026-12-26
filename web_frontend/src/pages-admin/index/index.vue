@@ -53,7 +53,7 @@
         </view>
 
         <!-- 每日内容生成 -->
-        <view class="card daily-card">
+        <view v-if="daily.enabled" class="card daily-card">
           <view class="daily-head">
             <text class="daily-title">🗓️ 每日社区内容</text>
             <text class="daily-range">{{ daily.enabled ? '自动开启' : '已关闭' }}</text>

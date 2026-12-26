@@ -1,10 +1,11 @@
-import { createRequire } from 'module';
-const abs = 'C:/Users/dadao/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js';
-const pw = createRequire(abs)('playwright');
-const OUT = 'C:/Users/dadao/OneDrive/文档/ChatGPT/玉米网站/agriculture-platform/ui-shots';
+import * as pw from 'playwright';
+const adminUser = process.env.TEST_ADMIN;
+const adminPass = process.env.TEST_ADMIN_PASSWORD;
+if (!adminUser || !adminPass) throw new Error('请设置 TEST_ADMIN 和 TEST_ADMIN_PASSWORD');
+const OUT = './ui-shots';
 const fs = await import('fs');
 fs.mkdirSync(OUT, { recursive: true });
-const browser = await pw.chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
+const browser = await pw.chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
@@ -101,8 +102,8 @@ check('登录卡片+图标输入框', parseFloat(login.cardRadius) > 12 && login
 await page.screenshot({ path: OUT + '/04-login.png' });
 
 // 管理后台
-await page.locator('input.uni-input-input').nth(0).fill('admin');
-await page.locator('input.uni-input-input').nth(1).fill('admin123456');
+await page.locator('input.uni-input-input').nth(0).fill(adminUser);
+await page.locator('input.uni-input-input').nth(1).fill(adminPass);
 await page.click('button.login-btn, .login-btn');
 await page.waitForTimeout(2500);
 await goto('http://localhost:5173/#/pages-admin/index/index');

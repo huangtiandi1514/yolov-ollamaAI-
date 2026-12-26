@@ -80,13 +80,13 @@ def create_app():
   <div class="card">
     <h2>📌 访问前端页面</h2>
     <p>本地址是后端 API 服务（端口 5000）。网站页面需要先启动前端：</p>
-    <p><code>cd frontend && npm run dev:h5</code> 然后浏览器访问 <code>http://localhost:5173</code></p>
-    <p>也可用 HBuilderX 导入 <code>frontend</code> 目录运行，或用微信开发者工具导入 <code>frontend/dist/build/mp-weixin</code>。</p>
+    <p><code>cd web_frontend && npm run dev:h5</code> 然后浏览器访问 <code>http://localhost:5173</code></p>
+    <p>也可用 HBuilderX 导入 <code>web_frontend</code> 目录运行，或用微信开发者工具导入 <code>web_frontend/dist/build/mp-weixin</code>。</p>
   </div>
 
   <div class="card">
-    <h2>🔑 默认账号</h2>
-    <p>普通用户：<code>huangtiandi / 123456</code>　管理员：<code>admin / admin123456</code></p>
+    <h2>账号</h2>
+    <p>请在网站注册，系统不提供默认账号。</p>
   </div>
 
   <div class="card">
@@ -145,14 +145,12 @@ def create_app():
     def expired_token(jwt_header, jwt_payload):
         return fail('登录已过期，请重新登录', 401)
 
-    # ---------- 数据库初始化 + 种子数据（含 OneDrive 只读容错重试） ----------
+    # ---------- 数据库初始化（含 OneDrive 只读容错重试） ----------
     _init_database_with_retry(app)
 
-    # ---------- 每日社区内容（补齐历史 + 启动定时线程） ----------
-    _ensure_daily_content(app)
-
-    # ---------- 频道练习农友（好友/会话准备 + 自动回复线程） ----------
-    _ensure_channel(app)
+    if Config.DAILY_CONTENT_ENABLED:
+        _ensure_daily_content(app)
+        _ensure_channel(app)
 
     return app
 
@@ -246,8 +244,6 @@ def _init_database_with_retry(app, attempts=12):
             with app.app_context():
                 db.create_all()
                 _migrate_schema(app)
-                from utils.seed import seed_all
-                seed_all()
             return
         except Exception as e:
             msg = str(e).lower()
@@ -264,7 +260,7 @@ app = create_app()
 if __name__ == '__main__':
     print('农业信息综合服务平台后端启动中...')
     print(f'地址: http://{Config.HOST}:{Config.PORT}')
-    app.run(host=Config.HOST, port=Config.PORT, debug=True, use_reloader=False)
+    app.run(host=Config.HOST, port=Config.PORT, debug=False, use_reloader=False)
 
 
 

@@ -5,8 +5,8 @@
 
 ## 审查范围
 
-- `D:\ChatGPT\玉米项目\corn-ai-pro`（移动端工程及 `protect_backend`）
-- `D:\ChatGPT\玉米网站\agriculture-platform`（`web_frontend` 与 `web_backend`）
+- `corn-ai-pro/`（移动端及检测后端）
+- `web_frontend/` 与 `web_backend/`（网站）
 
 这两个目录呈现为两个独立应用工程。本报告将它们都列入候选系统；尚未发现两者之间的进程调用、HTTP 代理或共享部署配置，不能确认它们是必须同时启动的一套产品。
 
@@ -20,7 +20,7 @@
 - 默认监听：`0.0.0.0:5001`，可由 `HOST` / `PORT` 覆盖；`DEBUG` 默认关闭。应用包含 `/api/health`，根路径 `/` 汇报模型、Ollama、Whisper状态。
 - 普通检测、对话、语音、知识、记录、收藏、地图等均是主 Flask 进程内的蓝图/服务模块；未发现单独 Flask/FastAPI/Gradio 服务进程。
 - 机器人巡检通过 `robot_inspection/api/routes.py` 注册到同一 Flask 应用；摄像头接入为 `ESP32Camera`，默认尝试 `192.168.5.1` 的无线 stream/capture 地址。不是独立摄像头后端。
-- YOLO 普通检测在 `app/services/detector.py`，由 `app/services/__init__.py` 的进程内单例惰性创建，但 `create_app()` 调用 `warm_up()` 会在启动时尝试预热 YOLO 和 Whisper。YOLO 模型默认路径指向 E 盘训练目录，也可由 `YOLO_MODEL_PATH` 覆盖。
+- YOLO 普通检测在 `app/services/detector.py`，由 `app/services/__init__.py` 的进程内单例惰性创建，但 `create_app()` 调用 `warm_up()` 会在启动时尝试预热 YOLO 和 Whisper。YOLO 模型默认路径指向仓库训练目录，也可由 `YOLO_MODEL_PATH` 覆盖。
 - 机器人巡检另有 `robot_inspection/infrastructure/detector.py`，独立惰性加载 `robot_inspection/models/best.pt`（文件存在）。这与主检测器是两个模型实例/加载路径；需要确认两套检测功能都要保留，再决定是否共同驻留 GPU。不可把推理类误认为独立后端。
 - Ollama 客户端在 `app/services/llm.py`，默认调用本机 `127.0.0.1:11434` 并检查模型；应用只调用外部服务，不应由启动器再启动一份 Ollama。
 - 持久化：普通业务使用 JSON 文件（`data/*.json`）；机器人巡检使用 SQLite `robot_inspection/data/robot_detection.db`，由 repository 运行时打开连接。未发现集中数据库初始化入口。
@@ -35,11 +35,11 @@
 - AI 病害检测是 `/api/ai/detect` 路由中的业务流程。`utils/yolo_detect.py` 提供线程安全懒加载模块级 `_engine`，权重 `models/yolo_best.pt` 存在；模型不是独立服务。
 - `utils/ai_advice.py` 调用本机 Ollama `127.0.0.1:11434`、模型 `qwen2.5:3b`；未发现启动 Ollama 的代码。
 - 摄像头蓝图主要查询/展示外部站点资料和状态（`routes/cameras.py`、`utils/cameras.py`、`utils/phenocam.py`）。未发现 ESP32-S3 视频接入链路。
-- 数据库为 Flask-SQLAlchemy + SQLite。目录内存在 `agriculture.db`；`app.py` 启动时调用 `db.create_all()`、迁移辅助逻辑与 seed，并启动每日内容后台线程。数据库初始化不是可随意重复运行的无副作用检查，统一启动器应只启动一次 web_backend 进程，不能另行调用初始化脚本。
+- Flask-SQLAlchemy + SQLite，首次启动仅创建空表，默认关闭演示内容。
 - 默认数据路径在当前项目目录；若 BASE_DIR 路径含 OneDrive，则 `config.py` 将 DB 与上传文件目录改到本机 LocalAppData。
 - Python 入口 `.py` 包含 `app.py` 和多个工具/种子脚本（如 `utils/gen_seed_images.py`、`utils/channel_demo.py`、`utils/seed.py`）；这些辅助脚本不等同于后端服务。未发现其他 Web 框架服务。
 - 依赖清单只有 Flask、SQLAlchemy/JWT/CORS 与 Pillow 等基础包；YOLO/PyTorch/Ollama 客户端相关依赖未列于当前 requirements.txt。发现项目 `.venv\Scripts\python.exe`，该解释器报告 Python 3.13.9。仅据文件清单无法确认其全部依赖可导入。
-- `app.py` 启动每日内容调度线程；避免 Flask debug reloader 双重执行，当前 `use_reloader=False` 是重要条件。
+- 日常启动不生成社区内容。
 
 ## 服务关系与可见端口
 
@@ -57,11 +57,11 @@
 
 1. 两个 Flask 后端分别占 5001 与 5000，功能有重叠（AI 检测、诊断、Ollama 调用），但模型权重和业务 API 不同。若用户同时使用两套前端，需保留两个服务；不能擅自合并接口或模型。
 2. corn-ai-pro 的主检测器和机器人检测器各自能加载 YOLO；web_backend 也有自己的 YOLO 引擎。它们不是同一进程单例，若同时启动/请求，GPU 显存占用可能叠加。主应用启动会尝试预加载普通 YOLO 和 Whisper；机器人模型在相应功能使用时加载。
-3. corn 后端默认 YOLO 权重路径为 E 盘特定训练目录，当前审查目录可见的 `robot_inspection/models/best.pt` 不会自动成为主检测权重。需检查 `.env`（若存在）和真实路径，但不读取/公开任何秘密值。
-4. web_backend 有现存 SQLite 数据库和启动时 `create_all` / seed / schema 处理。启动测试可能写数据库；阶段四应制定备份和恢复/回滚方案，避免在不知道数据状态时跑业务破坏性测试。
+3. 主检测模型从仓库的训练结果目录加载，也可通过 YOLO_MODEL_PATH 设置。
+4. 测试请使用单独的空数据库。
 5. 两项目的依赖定义分散；web_backend 的依赖清单未体现 YOLO 栈，corn 项目把大型 AI 依赖注释/拆分。两项目虚拟环境和实际 torch/CUDA 状态尚未验证。
 6. 没有证据表明摄像头应独立进程运行；corn 的 ESP32 适配已挂在主 Flask 服务中，web 项目的摄像头接口是站点数据服务。
-7. 后端启动文件在 `web_backend` 和 `protect_backend` 两个并列树中。统一启动入口最稳妥位置应为 `D:\ChatGPT\玉米项目\corn-ai-pro` 的项目根，采用可配置的外部 web_backend 路径；但用户可能只想启动其中一套，尚待确认。
+7. 统一启动入口为 `corn-ai-pro/start.py`。
 
 ## 建议的统一启动架构
 

@@ -1,4 +1,5 @@
 import os
+import secrets
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -19,14 +20,14 @@ UPLOAD_FOLDER = os.path.join(DATA_DIR, 'uploads')
 
 
 class Config:
-    SECRET_KEY = os.environ.get('SECRET_KEY', 'agriculture-platform-secret-key-2026')
+    SECRET_KEY = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
     SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL', 'sqlite:///' + DB_PATH)
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {
         'connect_args': {'timeout': 30, 'check_same_thread': False}
     }
 
-    JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY', 'agriculture-jwt-secret-key-2026')
+    JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY') or secrets.token_hex(32)
     JWT_ACCESS_TOKEN_EXPIRES = 60 * 60 * 24 * 7  # 7 天
 
     UPLOAD_FOLDER = UPLOAD_FOLDER
@@ -34,7 +35,7 @@ class Config:
     ALLOWED_EXTENSIONS = {'jpg', 'jpeg', 'png', 'webp'}
     # ---------------- 每日社区内容自动生成（演示/运营） ----------------
     # 每天自动生成 DAILY_MIN ~ DAILY_MAX 条社区内容（新用户或已有用户发布）
-    DAILY_CONTENT_ENABLED = True
+    DAILY_CONTENT_ENABLED = os.environ.get('ENABLE_DEMO_CONTENT') == '1'
     DAILY_MIN = 1
     DAILY_MAX = 10
     DAILY_INTERVAL_MINUTES = 25     # 后台检查间隔（分钟）

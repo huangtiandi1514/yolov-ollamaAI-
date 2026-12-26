@@ -196,6 +196,9 @@ def daily_content_status(_user):
 @admin_required
 def daily_content_generate(_user):
     """手动补生成一批社区内容"""
+    from config import Config
+    if not Config.DAILY_CONTENT_ENABLED:
+        return fail('演示内容生成已关闭', 403)
     from utils import daily_content
     data = request.get_json(silent=True) or {}
     try:

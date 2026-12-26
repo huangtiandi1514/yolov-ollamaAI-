@@ -1,10 +1,16 @@
 // 农业平台 H5 端到端自测脚本 v3（带步骤日志）
-import { createRequire } from 'module';
-const abs = 'C:/Users/dadao/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js';
-const pw = createRequire(abs)('playwright');
+import * as pw from 'playwright';
+import { randomBytes } from 'node:crypto';
+const adminUser = process.env.TEST_ADMIN;
+const adminPass = process.env.TEST_ADMIN_PASSWORD;
+if (!adminUser || !adminPass) throw new Error('请设置 TEST_ADMIN 和 TEST_ADMIN_PASSWORD');
 
+const testUser = process.env.TEST_USER;
+const testPass = process.env.TEST_PASSWORD;
+if (!testUser || !testPass) throw new Error('请设置 TEST_USER 和 TEST_PASSWORD');
+const signupPassword = randomBytes(18).toString('hex');
 const BASE = 'http://localhost:5173';
-const OUT_DIR = 'C:/Users/dadao/OneDrive/文档/ChatGPT/玉米网站/agriculture-platform/test-shots';
+const OUT_DIR = './test-shots';
 const fs = await import('fs');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -14,7 +20,7 @@ function log(name, ok, extra = '') {
   console.log((ok ? 'PASS' : 'FAIL') + ' | ' + name + (extra ? ' | ' + extra : ''));
 }
 
-const browser = await pw.chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
+const browser = await pw.chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const consoleErrors = [];
 page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
@@ -70,11 +76,11 @@ try {
   await page.waitForTimeout(2500);
   log('帖子详情', (await page.evaluate(() => document.body.innerText)).includes('点赞'));
 
-  await login('huangtiandi', '123456', 'user');
+  await login(testUser, testPass, 'user');
   await page.goto(BASE + '/#/pages/profile/index', { waitUntil: 'networkidle' });
   await page.waitForTimeout(2500);
   const profileText = await page.evaluate(() => document.body.innerText);
-  log('用户登录+个人中心', profileText.includes('黄天地') && profileText.includes('退出登录'), profileText.slice(0, 60));
+  log('用户登录+个人中心', profileText.includes('退出登录'), profileText.slice(0, 60));
   await shot('06-profile');
 
   await page.goto(BASE + '/#/pages/community/publish', { waitUntil: 'networkidle' });
@@ -109,7 +115,7 @@ try {
   await page.waitForTimeout(2500);
   log('我的收藏列表', (await page.evaluate(() => document.body.innerText)).includes('E2E 自动化测试帖'));
 
-  await login('admin', 'admin123456', 'admin');
+  await login(adminUser, adminPass, 'admin');
   await page.goto(BASE + '/#/pages-admin/index/index', { waitUntil: 'networkidle' });
   await page.waitForTimeout(2500);
   const adminText = await page.evaluate(() => document.body.innerText);
@@ -129,7 +135,7 @@ try {
   log('数据统计', (await page.evaluate(() => document.body.innerText)).includes('新闻分类分布'));
   await shot('11-admin-statistics');
 
-  await login('huangtiandi', '123456', 'deny');
+  await login(testUser, testPass, 'deny');
   await page.goto(BASE + '/#/pages-admin/index/index', { waitUntil: 'networkidle' });
   await page.waitForTimeout(2000);
   log('普通用户访问后台被拒', (await page.evaluate(() => document.body.innerText)).includes('无权限访问'));
@@ -139,8 +145,8 @@ try {
   const uname = 'e2euser' + Date.now().toString().slice(-6);
   await fillByNth(0, uname);
   await fillByNth(1, 'E2E用户');
-  await fillByNth(2, 'e2e123456');
-  await fillByNth(3, 'e2e123456');
+  await fillByNth(2, signupPassword);
+  await fillByNth(3, signupPassword);
   await page.click('.register-btn');
   await page.waitForTimeout(3000);
   await page.goto(BASE + '/#/pages/profile/index', { waitUntil: 'networkidle' });
