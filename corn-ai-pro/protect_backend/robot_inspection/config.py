@@ -7,12 +7,11 @@ STATIC_DIR = PACKAGE_DIR / "static"
 MODEL_PATH = Path(os.getenv("ROBOT_MODEL_PATH", str(PACKAGE_DIR / "models" / "best.pt")))
 DB_PATH = Path(os.getenv("ROBOT_DB_PATH", str(PACKAGE_DIR / "data" / "robot_detection.db")))
 IMAGE_DIR = Path(os.getenv("ROBOT_IMAGE_DIR", str(PACKAGE_DIR / "data" / "record_images")))
+# 默认仅连接本机测试服务。设备地址由运行环境提供，不写入仓库。
+TEST_STREAM_URLS = ("http://127.0.0.1:8081/stream", "http://127.0.0.1:8081/capture")
 STREAM_URLS = [
-    item.strip() for item in os.getenv(
-        "ESP32_STREAM_URLS",
-        "http://192.168.5.1:81/stream,http://192.168.5.1/stream,http://192.168.5.1/capture",
-    ).split(",") if item.strip()
-]
+    url.strip() for url in os.getenv("ESP32_STREAM_URLS", "").split(",") if url.strip()
+] or list(TEST_STREAM_URLS)
 DETECT_CONF = float(os.getenv("ROBOT_DETECT_CONF", "0.25"))
 IMAGE_SIZE = int(os.getenv("ROBOT_IMAGE_SIZE", "640"))
 OLLAMA_URL = os.getenv("ROBOT_OLLAMA_URL", "http://127.0.0.1:11434")

@@ -12,8 +12,8 @@
    6. 按 q 键退出，按 s 键保存当前帧到本地
 
  使用前：
-   - 电脑连接 ESP32-S3 开启的 WiFi 热点（默认 IP: 192.168.5.1）
-   - 运行：python esp32_camera_test.py
+   - 本机测试使用 8081 端口。连接实机前设置环境变量 ESP32_STREAM_URLS。
+   - 运行：python -m robot_inspection.infrastructure.camera_test
 ====================================================================
 """
 
@@ -23,16 +23,14 @@ import urllib.request
 import cv2
 import numpy as np
 
-# ---------------------------------------------------------------
-# 常见 ESP32-S3 Camera Web Server 视频流地址（按优先级排列）
-#   /stream   -> MJPEG 视频流（多帧 JPEG 推流）
-#   /capture  -> 单帧 JPEG 抓拍（需要轮询读取）
-# ---------------------------------------------------------------
-STREAM_URLS = [
-    "http://192.168.5.1:81/stream",   # 默认 MJPEG 视频流
-    "http://192.168.5.1/stream",      # 备用 MJPEG 视频流
-    "http://192.168.5.1/capture",     # 单帧 JPEG 抓拍模式
-]
+if __package__:
+    from ..config import STREAM_URLS
+else:
+    # 保留直接运行脚本的用法
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from robot_inspection.config import STREAM_URLS
 
 CAPTURE_POLL_DELAY = 0.10   # /capture 单帧模式的轮询间隔（秒）
 STREAM_TIMEOUT     = 3      # HTTP 连接超时（秒）
@@ -47,7 +45,7 @@ def check_url_online(url, timeout=STREAM_TIMEOUT):
             resp.read(1)          # 读取 1 字节，确认响应体可读
             return True
     except Exception as e:
-        print(f"  [连接失败] {url}  ->  {e}")
+        print(f"  [连接失败] {type(e).__name__}")
         return False
 
 
@@ -94,8 +92,8 @@ def main():
     # 第一步：逐个探测视频流地址，找到可用的流
     # ---------------------------------------------------------
     chosen = None
-    for url in STREAM_URLS:
-        print(f"\n正在测试: {url}")
+    for index, url in enumerate(STREAM_URLS, start=1):
+        print(f"\n正在测试: 视频源 {index}")
         if not check_url_online(url):
             continue
 
@@ -115,21 +113,21 @@ def main():
 
         if ok_count >= 3 and last_frame is not None:
             h, w = last_frame.shape[:2]
-            print(f"  ✅ 视频流可用: {url}")
+            print(f"  ✅ 视频流可用: 视频源 {index}")
             print(f"     图像分辨率: {w} x {h}")
             chosen = (url, cap, capture_mode)
             break
         else:
             if cap is not None:
                 cap.release()
-            print(f"  ❌ 无法读取画面: {url}")
+            print(f"  ❌ 无法读取画面: 视频源 {index}")
 
     if chosen is None:
         print("\n⚠️  所有视频流均不可用！")
         print("   请检查：")
-        print("   1. 电脑是否已连接 ESP32-S3 热点（192.168.5.1）")
+        print("   1. 本机测试服务是否已启动，或是否已设置 ESP32_STREAM_URLS")
         print("   2. ESP32-S3 是否已烧录 Camera Web Server 固件")
-        print("   3. 防火墙是否拦截了 81 端口 / 8080 端口")
+        print("   3. 防火墙是否拦截了视频源端口")
         return
 
     url, cap, capture_mode = chosen
@@ -165,7 +163,7 @@ def main():
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2, cv2.LINE_AA)
         cv2.putText(frame, f"RES: {w}x{h}",         (150, 21),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2, cv2.LINE_AA)
-        cv2.putText(frame, f"SRC: {url}",           (330, 21),
+        cv2.putText(frame, f"SRC: {index}",           (330, 21),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
 
         cv2.imshow("ESP32-S3 Camera Test", frame)

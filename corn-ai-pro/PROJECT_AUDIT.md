@@ -19,7 +19,7 @@
 - 兼容入口：`protect_backend/run_combined.py` 导入 `run.app` 并运行同一个 Flask 应用，不是第二个独立服务。不要同时启动两个入口。
 - 默认监听：`0.0.0.0:5001`，可由 `HOST` / `PORT` 覆盖；`DEBUG` 默认关闭。应用包含 `/api/health`，根路径 `/` 汇报模型、Ollama、Whisper状态。
 - 普通检测、对话、语音、知识、记录、收藏、地图等均是主 Flask 进程内的蓝图/服务模块；未发现单独 Flask/FastAPI/Gradio 服务进程。
-- 机器人巡检通过 `robot_inspection/api/routes.py` 注册到同一 Flask 应用；摄像头接入为 `ESP32Camera`，默认尝试 `192.168.5.1` 的无线 stream/capture 地址。不是独立摄像头后端。
+- 机器人巡检通过 `robot_inspection/api/routes.py` 注册到同一 Flask 应用；摄像头接入为 `ESP32Camera`，默认使用本机 8081 端口的测试视频源，实机地址由 `ESP32_STREAM_URLS` 提供。不是独立摄像头后端。
 - YOLO 普通检测在 `app/services/detector.py`，由 `app/services/__init__.py` 的进程内单例惰性创建，但 `create_app()` 调用 `warm_up()` 会在启动时尝试预热 YOLO 和 Whisper。YOLO 模型默认路径指向仓库训练目录，也可由 `YOLO_MODEL_PATH` 覆盖。
 - 机器人巡检另有 `robot_inspection/infrastructure/detector.py`，独立惰性加载 `robot_inspection/models/best.pt`（文件存在）。这与主检测器是两个模型实例/加载路径；需要确认两套检测功能都要保留，再决定是否共同驻留 GPU。不可把推理类误认为独立后端。
 - Ollama 客户端在 `app/services/llm.py`，默认调用本机 `127.0.0.1:11434` 并检查模型；应用只调用外部服务，不应由启动器再启动一份 Ollama。

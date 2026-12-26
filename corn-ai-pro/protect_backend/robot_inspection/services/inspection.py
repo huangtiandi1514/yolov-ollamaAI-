@@ -72,7 +72,8 @@ class InspectionService:
                 "model": "loaded" if self.engine.loaded else "not_loaded",
                 "device": self.engine.device, "model_error": self.engine.error,
                 "runtime_error": self.runtime_error,
-                "resolution": list(resolution), "fps": fps, "stream_urls": self.camera.urls}
+                "resolution": list(resolution), "fps": fps, "stream_urls": [],
+                "stream_count": len(self.camera.urls)}
 
     def latest_result(self):
         with self._lock:
