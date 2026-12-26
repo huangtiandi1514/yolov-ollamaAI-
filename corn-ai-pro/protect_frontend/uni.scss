@@ -1,0 +1,75 @@
+/* =========================================================
+ * 玉米病害智能诊断 App · 设计系统
+ * 「智慧农业」风格：薄荷绿 / 鼠尾草绿 / 橄榄绿
+ * 参考：LeafDoctor / 智慧农场数据大屏 / Planta
+ * ========================================================= */
+
+/* ---------- 品牌色 ---------- */
+$brand: #6C8450;            // 主色：橄榄绿
+$brand-dark: #4C6138;       // 深橄榄
+$brand-deep: #37472A;       // 墨橄榄（标题/强调文字）
+$brand-light: #8FA873;      // 浅橄榄
+$brand-mint: #DCEAD0;       // 薄荷浅绿
+$brand-soft: #EFF4EB;       // 极浅薄荷底
+$gold: #9A9A45;             // 黄绿点缀（丰收金→橄榄金）
+$gold-soft: #E8E8C8;        // 浅橄榄金底
+
+/* ---------- 功能色 ---------- */
+$success: #6C8450;
+$warning: #C0853C;          // 柔和琥珀
+$danger: #C0504D;           // 柔和红
+$info: #5B8DB8;             // 柔和蓝
+
+/* ---------- 文本 ---------- */
+$text-primary: #2F3B2A;
+$text-secondary: #66785A;
+$text-muted: #93A388;
+$text-inverse: #ffffff;
+
+/* ---------- 背景 ---------- */
+$bg-page: #EFF4EB;
+$bg-card: #ffffff;
+$bg-soft: #F6F9F2;
+$bg-hover: #EAF1E2;
+
+/* ---------- 边框 ---------- */
+$border-color: #DFE8D6;
+$border-light: #EAF0E3;
+
+/* ---------- 圆角 ---------- */
+$radius-sm: 12rpx;
+$radius-md: 20rpx;
+$radius-lg: 28rpx;
+$radius-xl: 40rpx;
+$radius-full: 999rpx;
+
+/* ---------- 阴影 ---------- */
+$shadow-sm: 0 4rpx 16rpx rgba(55, 71, 42, 0.06);
+$shadow-md: 0 8rpx 24rpx rgba(55, 71, 42, 0.10);
+$shadow-lg: 0 16rpx 40rpx rgba(55, 71, 42, 0.12);
+
+/* ---------- 渐变 ---------- */
+$gradient-primary: linear-gradient(135deg, #8FA873 0%, #6C8450 55%, #4C6138 100%);
+$gradient-gold: linear-gradient(135deg, #B3B35A 0%, #9A9A45 100%);
+$gradient-header: linear-gradient(160deg, #8FA873 0%, #6C8450 60%, #4C6138 100%);
+
+/* ---------- 字体 ---------- */
+$font-xs: 22rpx;
+$font-sm: 24rpx;
+$font-base: 28rpx;
+$font-md: 30rpx;
+$font-lg: 34rpx;
+$font-xl: 40rpx;
+$font-xxl: 52rpx;
+
+/* ---------- 兼容 uni-app 内置变量 ---------- */
+$uni-color-primary: $brand;
+$uni-color-success: $success;
+$uni-color-warning: $warning;
+$uni-color-error: $danger;
+$uni-text-color: $text-primary;
+$uni-text-color-inverse: $text-inverse;
+$uni-text-color-grey: $text-muted;
+$uni-bg-color: $bg-card;
+$uni-bg-color-grey: $bg-page;
+$uni-border-color: $border-color;

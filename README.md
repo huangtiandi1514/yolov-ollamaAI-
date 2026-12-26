@@ -3,6 +3,11 @@
 基于 **uni-app（Vue3 + JavaScript + Pinia）** 与 **Flask + SQLite** 的农业信息综合服务平台。
 
 模型与训练记录见 [new_train_dynamic_enforce](new_train_dynamic_enforce/)，包含训练曲线、验证样例及 PT 和 ONNX 权重。网站默认使用独立的 `web_backend/models/yolo_best.pt`。演示账号和默认密钥仅供本地测试，部署前请更换。
+
+## [玉米卫士 App](corn-ai-pro/)
+
+移动端病害检测、AI 问答、农资地图与 ESP32 巡检模块见 [项目说明](corn-ai-pro/README.md)。两个后端可通过[统一启动器](corn-ai-pro/README_START.md)启动。
+
 ## 功能总览
 
 - 首页：Hero 引导、搜索入口、四类数据统计卡片（资讯/用户/帖子/评论，实时来自后端）、最新农业资讯、热门帖子
@@ -99,14 +104,9 @@ const BASE_URL = 'http://127.0.0.1:5000'   // 本机 H5 开发
 // const BASE_URL = 'http://192.168.1.100:5000'
 ```
 
-## 默认账号
+## 部署提醒
 
-| 角色 | 用户名 | 密码 |
-| --- | --- | --- |
-| 普通用户 | huangtiandi | 123456 |
-| 管理员 | admin | admin123456 |
-
-其他种子用户密码均为 `123456`（zhaolaosan、qiannong、sunxiaomei 等）。
+演示用户仅供本地测试。公开部署前请关闭演示数据初始化，修改默认密码并设置独立的应用密钥和 JWT 密钥。
 
 ## 主要接口
 

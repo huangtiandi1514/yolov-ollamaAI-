@@ -1,0 +1,15 @@
+# 玉米病害智能检测系统 - 后端依赖
+# Python 3.9+ 推荐；torch / ultralytics / whisper 需按平台安装
+flask>=3.0.0
+flask-cors>=4.0.0
+requests>=2.31.0
+numpy>=1.24.0
+pillow>=10.0.0
+opencv-python>=4.8.0
+matplotlib>=3.7.0
+python-dotenv>=1.0.0
+edge-tts>=6.1.0
+# 以下为 AI 模型依赖，体积较大，建议单独安装
+# torch>=2.0.0
+# ultralytics>=8.3.0
+# openai-whisper>=20231117

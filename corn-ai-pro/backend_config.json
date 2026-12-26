@@ -1,0 +1,26 @@
+{
+  "services": [
+    {
+      "name": "corn_backend",
+      "cwd": "protect_backend",
+      "python": "${CORN_PYTHON}",
+      "script": "run.py",
+      "host": "127.0.0.1",
+      "port": 5001,
+      "health_url": "http://{host}:{port}/api/health",
+      "startup_timeout": 60,
+      "enabled": true
+    },
+    {
+      "name": "agriculture_web_backend",
+      "cwd": "../web_backend",
+      "python": "${WEB_PYTHON}",
+      "script": "app.py",
+      "host": "127.0.0.1",
+      "port": 5000,
+      "health_url": "http://{host}:{port}/",
+      "startup_timeout": 60,
+      "enabled": true
+    }
+  ]
+}

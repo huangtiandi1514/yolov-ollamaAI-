@@ -1,0 +1,215 @@
+/* ==================================================================
+   农业智能巡检机器人 · 智慧农业 AI 风格
+   深色科技风 + 绿色/青色农业生机点缀
+================================================================== */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0b1220;
+  --bg2: #0f1a2c;
+  --card: rgba(20, 32, 52, 0.85);
+  --line: rgba(56, 189, 248, 0.18);
+  --green: #22c55e;
+  --cyan: #22d3ee;
+  --amber: #fbbf24;
+  --red: #ef4444;
+  --text: #e2e8f0;
+  --text-dim: #8fa3bf;
+  --mono: "Consolas", "Courier New", monospace;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(34, 211, 238, .08), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(34, 197, 94, .08), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+/* ---------------- 顶部状态栏 ---------------- */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(90deg, rgba(34,197,94,.12), rgba(34,211,238,.08));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon {
+  font-size: 30px;
+  width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #15803d, #0e7490);
+  border-radius: 14px;
+  box-shadow: 0 0 18px rgba(34, 197, 94, .4);
+}
+.brand-title { font-size: 19px; font-weight: 800; letter-spacing: .5px; }
+.brand-title::after {
+  content: ""; display: block; height: 2px; margin-top: 4px;
+  background: linear-gradient(90deg, var(--green), var(--cyan), transparent);
+}
+.brand-sub { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 26, 44, .9);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.badge.on  { border-color: rgba(34,197,94,.6); color: var(--green); }
+.badge.off { border-color: rgba(239,68,68,.6); color: var(--red); }
+
+/* ---------------- 主布局 ---------------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.side { display: flex; flex-direction: column; gap: 14px; }
+
+/* ---------------- 卡片 ---------------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  backdrop-filter: blur(6px);
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px; flex-wrap: wrap; gap: 8px;
+}
+.card-title { font-size: 15px; font-weight: 800; }
+.card-title .sub { font-size: 11px; color: var(--text-dim); font-weight: 400; }
+.tag {
+  font-size: 11px; font-weight: 700; color: var(--cyan);
+  background: rgba(34, 211, 238, .12);
+  border: 1px solid rgba(34, 211, 238, .3);
+  border-radius: 999px; padding: 3px 10px;
+}
+
+/* ---------------- 视频区 ---------------- */
+.video-wrap {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 4 / 3;
+}
+.video-wrap img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+.corner-info {
+  position: absolute; left: 10px; top: 10px;
+  font-family: var(--mono); font-size: 12px;
+  background: rgba(0,0,0,.6); color: var(--green);
+  padding: 4px 10px; border-radius: 8px;
+  border: 1px solid rgba(34,197,94,.4);
+}
+
+/* ---------------- 检测结果列表 ---------------- */
+.results { list-style: none; max-height: 210px; overflow-y: auto; }
+.results li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 8px; border-radius: 8px;
+  border-bottom: 1px solid rgba(56,189,248,.08);
+}
+.results li .cls { font-weight: 700; flex: 1; }
+.results li .conf { font-family: var(--mono); font-size: 12px; color: var(--amber); min-width: 52px; text-align: right; }
+.results .empty { color: var(--text-dim); justify-content: center; font-size: 13px; border: none; }
+.conf-bar {
+  height: 6px; width: 90px; background: rgba(255,255,255,.08);
+  border-radius: 99px; overflow: hidden;
+}
+.conf-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--cyan)); }
+
+/* ---------------- 按钮 ---------------- */
+.btn {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px; font-weight: 700;
+  color: var(--text);
+  background: rgba(15,26,44,.9);
+  cursor: pointer;
+  transition: .18s;
+}
+.btn:hover { filter: brightness(1.15); }
+.btn.primary {
+  background: linear-gradient(135deg, #15803d, #0e7490);
+  border: none;
+  box-shadow: 0 4px 14px rgba(34,197,94,.3);
+  margin-bottom: 8px;
+}
+.btn.big {
+  background: linear-gradient(135deg, #b45309, #b91c1c);
+  border: none;
+  font-size: 15px;
+  padding: 12px;
+  box-shadow: 0 4px 16px rgba(239,68,68,.25);
+}
+.btn.ghost { width: auto; padding: 6px 14px; font-size: 12px; }
+
+/* ---------------- AI 建议 ---------------- */
+.advice-box {
+  background: rgba(15,26,44,.6);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 120px;
+  max-height: 260px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.advice-box .hint { color: var(--text-dim); font-size: 12px; }
+.advice-box h3 { color: var(--green); font-size: 13px; margin: 6px 0 2px; }
+.advice-box.loading { color: var(--cyan); }
+
+/* ---------------- Toast ---------------- */
+.toast {
+  text-align: center; font-size: 12.5px; min-height: 18px;
+  color: var(--text-dim); margin-top: 6px;
+}
+.toast.ok { color: var(--green); }
+.toast.err { color: var(--red); }
+
+/* ---------------- 巡检记录表 ---------------- */
+.records-card { margin-bottom: 14px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td {
+  padding: 8px 10px; text-align: left;
+  border-bottom: 1px solid rgba(56,189,248,.1);
+  white-space: nowrap;
+}
+th { color: var(--cyan); font-weight: 700; }
+tr:hover td { background: rgba(34,211,238,.04); }
+td .thumb { width: 72px; height: 54px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+td .advice-cell { max-width: 360px; white-space: normal; color: var(--text-dim); line-height: 1.5; }
+td .empty { text-align: center; color: var(--text-dim); }
+
+/* ---------------- 页脚 ---------------- */
+.footer {
+  text-align: center; color: var(--text-dim); font-size: 12px;
+  padding: 10px 0 4px;
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}

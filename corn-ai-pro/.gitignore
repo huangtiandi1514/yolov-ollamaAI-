@@ -1,0 +1,32 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# ---------- 后端运行数据 ----------
+protect_backend/.env
+protect_backend/data/*.json
+protect_backend/logs/
+protect_backend/temp_files/
+protect_backend/static/audio/*.mp3
+!protect_backend/static/audio/.gitkeep
+
+# ---------- 前端构建产物 ----------
+protect_frontend/unpackage/
+protect_frontend/node_modules/
+protect_frontend/.hbuilderx/
+protect_frontend/.idea/
+protect_frontend/dist/
+npm-debug.log*
+
+# ---------- 系统 ----------
+.DS_Store
+Thumbs.db
+*.log
+
+.idea/
+.env
+logs/
+protect_backend/robot_inspection/data/

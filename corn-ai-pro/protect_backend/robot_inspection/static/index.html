@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>农业智能巡检机器人 · AI 视觉检测中心</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="stylesheet" href="/robot/static/style.css">
+</head>
+<body>
+
+  <!-- ==================== 顶部状态栏 ==================== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🤖</span>
+      <div>
+        <div class="brand-title">农业智能巡检机器人 · AI 视觉检测中心</div>
+        <div class="brand-sub">基于 ESP32-S3 无线视觉节点 与 YOLOv11 融合的农业智能巡检系统</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge" id="badge-camera">📷 相机: --</span>
+      <span class="badge" id="badge-model">🧠 模型: --</span>
+      <span class="badge" id="badge-device">⚡ 设备: --</span>
+      <span class="badge" id="badge-res">🖥 分辨率: --</span>
+      <span class="badge" id="badge-fps">🎞 FPS: --</span>
+    </div>
+  </header>
+
+  <!-- ==================== 主区域 ==================== -->
+  <main class="layout">
+
+    <!-- 左：实时检测画面 -->
+    <section class="card video-card">
+      <div class="card-head">
+        <span class="card-title">📡 实时检测画面</span>
+        <span class="tag">ESP32-S3 无线视频流</span>
+      </div>
+      <div class="video-wrap">
+        <img id="video" src="/api/robot/video_feed" alt="实时视频流加载中...">
+        <div class="corner-info" id="corner-info">等待视频流...</div>
+      </div>
+    </section>
+
+    <!-- 右：检测结果 + AI 诊断 + 记录 -->
+    <section class="side">
+      <!-- 检测结果 -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">🎯 检测结果</span>
+          <span class="tag" id="det-count">0 个目标</span>
+        </div>
+        <ul id="results" class="results">
+          <li class="empty">暂无检测结果</li>
+        </ul>
+      </div>
+
+      <!-- AI 诊断建议 -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">🛡️ AI 农业诊断建议</span>
+          <span class="tag">Ollama · qwen2.5:3b</span>
+        </div>
+        <button id="btn-advice" class="btn primary">生成 AI 诊断建议</button>
+        <div id="advice" class="advice-box">
+          <p class="hint">点击按钮，将当前最高置信度检测结果发送给本地大模型，生成「病害分析 + 防治建议」。</p>
+        </div>
+      </div>
+
+      <!-- 巡检记录操作 -->
+      <button id="btn-record" class="btn big">📝 记录本次巡检</button>
+      <div id="record-msg" class="toast"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 巡检记录 ==================== -->
+  <section class="card records-card">
+    <div class="card-head">
+      <span class="card-title">🗂 巡检记录 <span class="sub">（SQLite · robot_detection.db）</span></span>
+      <button id="btn-refresh" class="btn ghost">🔄 刷新</button>
+    </div>
+    <div class="table-wrap">
+      <table id="records">
+        <thead>
+          <tr>
+            <th>巡检编号</th>
+            <th>检测时间</th>
+            <th>病害类别</th>
+            <th>置信度</th>
+            <th>图片</th>
+            <th>AI 建议</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="6" class="empty">暂无记录，点击「记录本次巡检」保存</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    系统定位：基于 ESP32-S3 无线视觉节点与 YOLOv11 融合的农业智能巡检机器人系统
+  </footer>
+
+  <script src="/robot/static/app.js"></script>
+</body>
+</html>

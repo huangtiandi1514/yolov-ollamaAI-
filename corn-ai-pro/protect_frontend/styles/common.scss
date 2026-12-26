@@ -1,0 +1,176 @@
+/* =========================================================
+ * 全局通用样式（在 App.vue 中引入，作用于所有页面）
+ * ========================================================= */
+
+page {
+  background-color: $bg-page;
+  color: $text-primary;
+  font-size: $font-base;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 通用容器 ---------- */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: $bg-page;
+}
+
+.page-pad {
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: $bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-sizing: border-box;
+}
+
+/* ---------- 区块标题 ---------- */
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: $font-lg;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 24rpx;
+}
+.section-title::before {
+  content: '';
+  width: 10rpx;
+  height: 30rpx;
+  border-radius: 6rpx;
+  background: $gradient-primary;
+  margin-right: 16rpx;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: $radius-full;
+  font-size: $font-base;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn::after {
+  border: none;
+}
+.btn-primary {
+  background: $gradient-primary;
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(108, 132, 80, 0.28);
+}
+.btn-primary[disabled] {
+  opacity: 0.5;
+  box-shadow: none;
+  transform: none;
+}
+.btn-ghost {
+  background: $brand-soft;
+  color: $brand-dark;
+  border: 2rpx solid rgba(108, 132, 80, 0.18);
+}
+.btn-gold {
+  background: $gradient-gold;
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(154, 154, 69, 0.28);
+}
+.btn-danger-ghost {
+  background: #fef2f2;
+  color: $danger;
+}
+
+/* ---------- 标签 ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 20rpx;
+  border-radius: $radius-full;
+  font-size: $font-sm;
+  line-height: 1.6;
+}
+
+/* ---------- 空状态 ---------- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+  color: $text-muted;
+}
+.empty-icon {
+  font-size: 110rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.7;
+}
+.empty-text {
+  font-size: $font-md;
+  color: $text-secondary;
+  margin-bottom: 12rpx;
+}
+.empty-desc {
+  font-size: $font-sm;
+  color: $text-muted;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* ---------- 分割线 ---------- */
+.divider {
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, $border-color, transparent);
+  margin: 28rpx 0;
+}
+
+/* ---------- 屏幕适配（多端自适应） ---------- */
+page,
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 平板 / 横屏：内容区限宽居中，避免拉得过宽 */
+.page-pad {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+/* iPhone 安全区工具类 */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+@supports (padding-bottom: constant(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: constant(safe-area-inset-bottom);
+  }
+  .safe-top {
+    padding-top: constant(safe-area-inset-top);
+  }
+}
+
+/* ---------- 文本工具 ---------- */
+.text-muted { color: $text-muted; }
+.text-secondary { color: $text-secondary; }
+.text-primary { color: $text-primary; }
+.text-brand { color: $brand; }
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

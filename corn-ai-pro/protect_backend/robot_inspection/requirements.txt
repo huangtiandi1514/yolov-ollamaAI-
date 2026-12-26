@@ -1,0 +1,4 @@
+# ESP32 机器人模块额外依赖；corn-ai-pro 的 requirements 无需改动。
+ultralytics>=8.3.0
+opencv-python>=4.8.0
+torch>=2.0.0
