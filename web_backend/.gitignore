@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+agriculture.db
+uploads/
+.venv/
+venv/

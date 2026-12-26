@@ -1,0 +1,211 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "农业信息平台",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/news/index",
+      "style": {
+        "navigationBarTitleText": "农业资讯",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/news/detail",
+      "style": {
+        "navigationBarTitleText": "资讯详情"
+      }
+    },
+    {
+      "path": "pages/community/index",
+      "style": {
+        "navigationBarTitleText": "农友社区",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/community/detail",
+      "style": {
+        "navigationBarTitleText": "帖子详情"
+      }
+    },
+    {
+      "path": "pages/community/publish",
+      "style": {
+        "navigationBarTitleText": "发布帖子"
+      }
+    },
+    {
+      "path": "pages/detect/index",
+      "style": {
+        "navigationBarTitleText": "AI 病害检测"
+      }
+    },
+    {
+      "path": "pages/channel/index",
+      "style": {
+        "navigationBarTitleText": "频道",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/channel/chat",
+      "style": {
+        "navigationBarTitleText": "聊天"
+      }
+    },
+    {
+      "path": "pages/cameras/index",
+      "style": {
+        "navigationBarTitleText": "农田监测",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/cameras/detail",
+      "style": {
+        "navigationBarTitleText": "摄像头详情",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark"
+      }
+    },
+    {
+      "path": "pages/profile/edit",
+      "style": {
+        "navigationBarTitleText": "个人资料"
+      }
+    },
+    {
+      "path": "pages/profile/favorites",
+      "style": {
+        "navigationBarTitleText": "我的收藏",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/profile/history",
+      "style": {
+        "navigationBarTitleText": "浏览历史",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationBarTitleText": "登录"
+      }
+    },
+    {
+      "path": "pages/register/register",
+      "style": {
+        "navigationBarTitleText": "注册"
+      }
+    },
+    {
+      "path": "pages-admin/index/index",
+      "style": {
+        "navigationBarTitleText": "管理中心"
+      }
+    },
+    {
+      "path": "pages-admin/users/index",
+      "style": {
+        "navigationBarTitleText": "用户管理",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages-admin/news/index",
+      "style": {
+        "navigationBarTitleText": "新闻管理",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages-admin/news/edit",
+      "style": {
+        "navigationBarTitleText": "编辑新闻"
+      }
+    },
+    {
+      "path": "pages-admin/posts/index",
+      "style": {
+        "navigationBarTitleText": "帖子管理",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages-admin/comments/index",
+      "style": {
+        "navigationBarTitleText": "评论管理",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages-admin/statistics/index",
+      "style": {
+        "navigationBarTitleText": "数据统计"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "农业信息综合服务平台",
+    "navigationBarBackgroundColor": "#16a34a",
+    "backgroundColor": "#f4f6f4"
+  },
+  "tabBar": {
+    "color": "#9aa5a0",
+    "selectedColor": "#16a34a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/news/index",
+        "text": "新闻",
+        "iconPath": "static/tabbar/news.png",
+        "selectedIconPath": "static/tabbar/news-active.png"
+      },
+      {
+        "pagePath": "pages/community/index",
+        "text": "社区",
+        "iconPath": "static/tabbar/community.png",
+        "selectedIconPath": "static/tabbar/community-active.png"
+      },
+      {
+        "pagePath": "pages/channel/index",
+        "text": "频道",
+        "iconPath": "static/tabbar/channel.png",
+        "selectedIconPath": "static/tabbar/channel-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "static/tabbar/profile.png",
+        "selectedIconPath": "static/tabbar/profile-active.png"
+      }
+    ]
+  }
+}
